@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cjenovnik 2027</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* VOICE  a calm, precise price desk for media buyers: pick a category, read the price.
+   IDEA   a publisher's rate card: a blue masthead band, an index on the left, one clean sheet on the right.
+   PICTURE the blue ribbon spiral from the print cover at top right; the live page-mock lighting the chosen banner slot.
+   COLOUR one cool blue-grey ground for the whole page (night: deep navy), Bloomberg Adria blue as the accent.
+   TYPE   Inter throughout (Latin + Cyrillic, renders well on Windows, Android and iOS): 700 for titles and prices. LAYOUT band + sidebar 260px + sheet, max 1200px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2f9,#121a2e);--card:light-dark(#ffffff,#19233c);--soft:light-dark(#f3f6fb,#212c48);
+  --ink:light-dark(#0b1020,#eef2fb);--mut:light-dark(#535d76,#a3adc6);--faint:light-dark(#8790a8,#717c99);
+  --line:light-dark(#e1e6f0,#2a3656);--blue:#0245fb;--blue2:light-dark(#0245fb,#7a9bff);--tint:light-dark(#e8eeff,#1d2c5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Inter","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(3vw,16px)}
+.d{font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;font-weight:700;letter-spacing:-.025em}
+.num{font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{position:relative;isolation:isolate;padding-bottom:26px;overflow-x:clip}
+.rib{position:absolute;right:0;top:-40px;height:460px;width:auto;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 95%);mask-image:linear-gradient(180deg,#000 55%,transparent 95%)}
+img.lg-w{display:none}:root[data-theme=dark] img.lg-w{display:block}:root[data-theme=dark] img.lg-b{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.lg-w{display:block}:root:not([data-theme=light]) img.lg-b{display:none}}
+.top{display:flex;align-items:center;gap:10px;height:72px}
+.brand{display:flex;align-items:center;margin-right:auto}.logo{height:20px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:10px;font:600 14.5px/1 "Inter",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.g:hover{border-color:var(--faint)}
+.btn.w1{background:var(--blue);color:#fff;border:1px solid var(--blue)}.btn.w1:hover{background:#0035c9}
+.tt{width:42px;padding:0}
+.tt .mo{display:none}:root[data-theme=dark] .tt .su{display:none}:root[data-theme=dark] .tt .mo{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tt .su{display:none}:root:not([data-theme=light]) .tt .mo{display:block}}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 32px;flex-wrap:wrap;padding-top:34px}
+h1{margin:0;font-size:clamp(34px,4vw,48px);line-height:1}
+h1 span{color:var(--blue2)}
+.hd p{margin:10px 0 0;max-width:54ch;color:var(--mut);font-size:15px}
+.cities{display:flex;flex-wrap:wrap;gap:4px}
+.cities{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.city{border:0;background:none;color:var(--mut);font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 11px;border-radius:9px;cursor:pointer;min-height:38px}
+.city:hover{color:var(--ink)}
+.city[aria-pressed=true]{color:#fff;background:var(--blue)}
+@media (max-width:640px){.btn .lb{display:none}.top .btn.full{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:230px;top:-10px;right:-90px;opacity:.5}.cities{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cities::-webkit-scrollbar{display:none}.city{flex:none}.city{padding:9px 8px;font-size:12px;letter-spacing:.04em}}
+</style>
+<header class="band">
+  <img class="rib" src="ribbon.webp" alt="" aria-hidden="true">
+  <div class="w">
+    <div class="top">
+      <a class="brand" id="brand" href="https://ba.bloombergadria.com" rel="noopener noreferrer" aria-label="Bloomberg Adria"><img class="logo lg-b" src="LOGO_B.png" alt="Bloomberg Adria"><img class="logo lg-w" src="LOGO_W.png" alt="Bloomberg Adria"></a>
+      <a class="btn g full" href="Bloomberg_Adria_Cjenovnik_2027.pdf" target="_blank" rel="noopener noreferrer" download data-t="full"></a>
+      <a class="btn w1" href="Bloomberg_Adria_RATECARD_2027.pdf" target="_blank" rel="noopener noreferrer" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="lb">Rate card PDF</span></a>
+      <button class="btn g tt" id="tt" type="button" aria-label="Light / dark"><svg class="su" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mo" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
+    </div>
+    <div class="hd">
+      <div><h1 class="d"><b data-t="title"></b> <span>2027</span></h1><p data-t="lead"></p></div>
+      <div class="cities" id="cities" role="group" aria-label="Tržište"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start;position:relative;padding-bottom:28px}
+.side{position:sticky;top:16px;display:grid;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.cat{position:relative;display:block;width:100%;padding:11px 14px 11px 18px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:600 14.5px/1.25 "Inter",sans-serif;transition:background .15s,color .15s}
+.cat small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:3px}
+.cat::before{content:"";position:absolute;left:6px;top:12px;bottom:12px;width:3px;border-radius:3px;background:transparent}
+.cat:hover{background:var(--soft)}
+.cat[aria-selected=true]{background:var(--tint);color:var(--blue2)}.cat[aria-selected=true]::before{background:var(--blue2)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,34px);min-height:540px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:22px;line-height:1.2}
+.ph p{margin:5px 0 0;color:var(--mut);font-size:14px;max-width:60ch}
+@media (max-width:760px){.ph{grid-template-columns:minmax(0,1fr)}}
+.pane[hidden]{display:none}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--soft);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{min-height:34px;min-width:36px;padding:0 11px;border:0;border-radius:8px;background:none;color:var(--mut);font:600 13.5px/1 "Inter",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(10,20,60,.18)}
+.sl{display:block;font-size:12px;color:var(--faint);margin-bottom:5px;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th{font:500 12.5px/1.2 "Inter",sans-serif;color:var(--faint);text-align:left;padding:14px 10px 10px;white-space:nowrap}
+td{padding:13px 10px;border-top:1px solid var(--line);vertical-align:middle}
+th.r,td.r{text-align:right}
+td.n{font-weight:600}
+td.s{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .num{font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:var(--card)}
+.tile b{display:block;font-weight:600;font-size:14.5px}
+.tile p{margin:3px 0 14px;color:var(--mut);font-size:13.5px}
+.tile .num{font-size:24px;display:block;line-height:1}
+.tile .alt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13.5px;color:var(--mut)}
+.tile .alt .num{font-size:16px;color:var(--ink)}
+.tile.hi{background:var(--tint);border-color:transparent}.tile.hi>.num{color:var(--blue2)}
+#tv{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){#tv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){#tv{grid-template-columns:minmax(0,1fr)}}
+.notes{margin:22px 0 0;padding:13px 16px;border-radius:12px;background:var(--soft);color:var(--mut);font-size:13.5px;display:grid;gap:3px}
+.notes b{color:var(--ink);font-weight:600}
+.h3{margin:26px 0 2px;font-weight:600;font-size:14.5px}.h3 span{font-weight:400;color:var(--mut)}
+@media (max-width:900px){
+  .desk{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;border-radius:14px}
+  .side::-webkit-scrollbar{display:none}
+  .cat{flex:none;width:auto;padding:10px 14px;white-space:nowrap}.cat small,.cat::before{display:none}
+  .sheet{min-height:0}}
+@media(max-width:600px){table{font-size:14px}td{padding:11px 6px}th{padding-inline:6px}td .num{font-size:15.5px}.hide-s{display:none}}
+</style>
+<main class="w desk">
+  <nav class="side" role="tablist" aria-label="Kategorije" id="side"></nav>
+  <div class="sheet">
+
+    <style>
+    .dsp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:6px}
+    #tD tbody tr{cursor:pointer}
+    #tD tbody tr:hover td{background:var(--soft)}
+    #tD tbody tr.on td{background:var(--tint)}#tD tbody tr.on td.n{color:var(--blue2)}
+    .mock{background:var(--soft);border-radius:12px;padding:16px;margin:14px 0 0}
+    .mock .cap{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut);margin-bottom:12px}.mock .cap b{color:var(--ink)}
+    .devs{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:12px;align-items:end}
+    .devs svg{width:100%;height:auto;display:block}
+    .fr{fill:var(--card);stroke:var(--line);stroke-width:1.5}.ln{fill:var(--line)}.z{fill:var(--line);transition:fill .25s}.z.hi{fill:var(--blue)}
+    .mock .dim{margin-top:12px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+    @media (max-width:1180px){.dsp{grid-template-columns:minmax(0,1fr)}.mock{order:-1}.devs{max-width:460px}}
+    </style>
+    <section class="pane" id="p-display" role="tabpanel">
+      <div class="ph"><div><h2 class="d" data-t="c_display"></h2><p data-t="displayP"></p></div>
+        <div><span class="sl" data-t="markets"></span><span class="seg" id="mk"></span></div></div>
+      <div class="dsp">
+        <table id="tD"><thead><tr><th>Format</th><th class="hide-s" data-t="dims"></th><th class="r hide-s" data-t="rot"></th><th class="r" data-t="perDay"></th></tr></thead><tbody></tbody></table>
+        <figure class="mock">
+          <div class="cap"><span data-t="pos"></span><b id="mN"></b></div>
+          <div class="devs">
+            <svg viewBox="0 0 320 236" role="img" aria-label="Desktop"><rect class="fr" x="1" y="1" width="318" height="234" rx="10"/>
+              <rect class="z" data-z="wall" x="8" y="12" width="30" height="216" rx="3"/><rect class="z" data-z="wall" x="282" y="12" width="30" height="216" rx="3"/>
+              <rect class="ln" x="46" y="12" width="228" height="10" rx="2"/><rect class="z" data-z="lead" x="80" y="28" width="160" height="14" rx="2"/>
+              <rect class="z" data-z="bill" x="46" y="48" width="228" height="50" rx="3"/>
+              <rect class="ln" x="46" y="106" width="150" height="10" rx="2"/><rect class="ln" x="46" y="124" width="140" height="6" rx="2"/><rect class="ln" x="46" y="136" width="150" height="6" rx="2"/><rect class="ln" x="46" y="148" width="120" height="6" rx="2"/><rect class="ln" x="46" y="160" width="146" height="6" rx="2"/><rect class="ln" x="46" y="172" width="132" height="6" rx="2"/>
+              <rect class="z" data-z="half" x="206" y="106" width="68" height="84" rx="3"/><rect class="z" data-z="foot" x="46" y="198" width="228" height="30" rx="3"/></svg>
+            <svg viewBox="0 0 92 176" role="img" aria-label="Mobile"><rect class="fr" x="1" y="1" width="90" height="174" rx="14"/><rect class="ln" x="8" y="12" width="76" height="8" rx="2"/>
+              <rect class="z" data-z="m320" x="8" y="26" width="76" height="24" rx="3"/><rect class="ln" x="8" y="56" width="70" height="6" rx="2"/><rect class="ln" x="8" y="67" width="76" height="5" rx="2"/><rect class="ln" x="8" y="77" width="60" height="5" rx="2"/>
+              <rect class="z" data-z="m300" x="8" y="88" width="76" height="50" rx="3"/><rect class="ln" x="8" y="144" width="70" height="5" rx="2"/><rect class="z" data-z="sticky" x="6" y="154" width="80" height="16" rx="3"/></svg>
+          </div>
+          <div class="dim" id="mD"></div>
+        </figure>
+      </div>
+      <div class="notes"><span data-t="noteMk"></span><span data-t="noteDesk"></span></div>
+    </section>
+
+    <section class="pane" id="p-rubrika" role="tabpanel" hidden>
+      <div class="ph"><div><h2 class="d" data-t="c_rubrika"></h2><p data-t="rubP"></p></div></div>
+      <div class="tiles" id="rub"></div>
+      <div class="notes"><span data-t="noteMk"></span></div>
+    </section>
+
+    <section class="pane" id="p-native" role="tabpanel" hidden>
+      <div class="ph"><div><h2 class="d" data-t="c_native"></h2><p data-t="natP"></p></div></div>
+      <div class="tiles" id="nat"></div>
+      <div class="notes"><span data-t="natN1"></span><span data-t="natN2"></span></div>
+    </section>
+
+    <section class="pane" id="p-newsletter" role="tabpanel" hidden>
+      <div class="ph"><div><h2 class="d" data-t="c_newsletter"></h2><p data-t="nlP"></p></div></div>
+      <div class="tiles" id="nlp"></div>
+      <p class="h3"><span data-t="nlDisp" style="font-weight:700;color:var(--ink)"></span> <span>· 970×250 desktop, 300×250 mobile</span></p>
+      <table><thead><tr><th data-t="dur"></th><th class="r" data-t="price"></th><th class="r" data-t="perDay"></th></tr></thead><tbody id="tN"></tbody></table>
+      <div class="notes"><span data-t="oneMarket"></span></div>
+    </section>
+
+    <section class="pane" id="p-tv" role="tabpanel" hidden>
+      <div class="ph"><div><h2 class="d" data-t="c_tv"></h2><p data-t="tvP"></p></div>
+        <div><span class="sl" data-t="spotLen"></span><span class="seg" id="du"></span></div></div>
+      <div class="tiles" id="tv"></div>
+      <div class="notes"><span data-t="tvN1"></span><span data-t="tvN2"></span></div>
+    </section>
+
+    <style>
+    .pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+    .pi{border:1px solid var(--line);border-radius:12px;padding:14px}
+    .pi svg{width:100%;height:auto;display:block;margin-bottom:10px}.pi .pg{fill:var(--soft);stroke:var(--line);stroke-width:1.5}.pi .ad{fill:var(--blue)}
+    .pi b{display:block;font-weight:600;font-size:13.5px;line-height:1.3;min-height:2.6em}.pi .num{display:block;font-size:20px;margin-top:6px}
+    .facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px;font-size:13px;color:var(--mut)}
+    .facts b{color:var(--ink);font-weight:600}
+    @media (max-width:1100px){.pr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:640px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style>
+    <section class="pane" id="p-print" role="tabpanel" hidden>
+      <div class="ph"><div><h2 class="d" data-t="c_print"></h2><p data-t="prP"></p></div></div>
+      <div class="pr" id="pr"></div>
+      <div class="facts" id="prf"></div>
+    </section>
+  </div>
+</main>
+
+<style>
+.foot .w{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:6px 30px;font-size:13.5px;color:var(--mut)}
+</style>
+<footer class="foot"><div class="w"><span>© 2027 Bloomberg Adria</span><span data-t="foot"></span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+try{const t=localStorage.getItem('bba-ck-theme');if(t)root.dataset.theme=t}catch(e){}
+$('#tt').addEventListener('click',()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.setItem('bba-ck-theme',root.dataset.theme)}catch(e){}});
+
+/* ---------- markets and copy ---------- */
+const MK=[['ba','Sarajevo','bs','https://ba.bloombergadria.com'],['hr','Zagreb','hr','https://hr.bloombergadria.com'],['rs','Beograd','sr','https://rs.bloombergadria.com'],['si','Ljubljana','sl','https://si.bloombergadria.com'],['mk','Skopje','mk','https://mk.bloombergadria.com']];
+const L={
+ba:{title:'Cjenovnik',lead:'Formati i cijene za digital, daily newsletter, TV i print Bloomberg Businessweek Adria. Cijene su u eurima, bez PDV-a.',full:'Puni cjenovnik',
+ c_display:'Display formati',c_rubrika:'Sponzorstvo rubrike',c_native:'PR i native',c_newsletter:'Daily newsletter',c_tv:'TV',c_print:'Print',
+ s_display:'od 220 € po danu',s_rubrika:'od 3.000 €',s_native:'od 1.000 €',s_newsletter:'od 250 €',s_tv:'od 100 € po spotu',s_print:'od 1.500 €',
+ displayP:'Cijena po danu na portalu. Odaberite format da vidite gdje se prikazuje.',markets:'Broj tržišta',dims:'Dimenzije (px)',rot:'Rotacija',perDay:'Po danu',pos:'Pozicija',rotL:'rotacija',day:'dan',days:'dana',
+ noteMk:'<b>Više tržišta:</b> svaka dodatna država +20% na cijenu za jednu državu.',noteDesk:'* Leaderboard i drugi wallpaper prikazuju se samo na desktopu.',
+ rubP:'Powered by: vaš logotip fiksno stoji u odabranoj rubrici portala tokom cijelog perioda.',oneM:'Cijena za jedno tržište',
+ natP:'Vaša priča u poslovnom kontekstu Bloomberg Adrije, jasno označena kao sponzorirani sadržaj.',
+ nat:[['PR tekst','Vaš tekst objavljen na portalu.'],['Native tekst','Priča koju za vas kreira Bloomberg Adria tim.'],['Native video','Video sadržaj prilagođen vašem brendu.']],
+ c1:'1 država',c5:'5 država',onReq:'na upit',natN1:'<b>Isticanje teksta:</b> 6 sati na naslovnoj poziciji.',natN2:'Posebni produkcijski zahtjevi naplaćuju se dodatno.',
+ nlP:'Jutarnji pregled poslovnih vijesti. Paketi se naplaćuju po slanju.',nl:[['PR paket','PR na portalu, newsletter ekstenzija i header banner.'],['Sponzorstvo','Presented by i poruka sponzora u izdanju.']],
+ nlDisp:'Display u newsletteru',dur:'Trajanje',price:'Cijena',oneMarket:'<b>Cijene važe za jedno tržište.</b>',
+ tvP:'Spotovi na Bloomberg Adria TV. Paketi snižavaju cijenu po emitovanju.',spotLen:'Trajanje spota',durs:['do 15 s','16–30 s','31–45 s'],single:'Pojedinačno emitovanje',perSpotT:'Cijena po spotu',pkg:n=>`Paket ${n} emitovanja`,perSpot:'po spotu',cheaper:'povoljnije',
+ tvN1:'<b>Prime time +20%:</b> 07:00–10:00 i 18:00–19:30.',tvN2:'Spotovi od 46 sekundi i produkcija video materijala: na upit.',
+ prP:'Bloomberg Businessweek Adria, kvartalno izdanje. Cijena se odnosi na jedno izdanje.',prt:['1/1 unutrašnja stranica','Druga strana korica','Treća strana korica','Četvrta strana korica','Duplerica'],
+ eds:'Izdanja 2027.',months:'mart · juni · septembar · decembar',dimL:'Dimenzije',natPr:'Native u printu',natPrV:'+20% na osnovnu cijenu',
+ foot:'Sve cijene su u eurima i ne uključuju PDV.'},
+hr:{title:'Cjenik',lead:'Formati i cijene za digital, daily newsletter, TV i tisak Bloomberg Businessweek Adria. Cijene su u eurima, bez PDV-a.',full:'Cijeli cjenik',
+ c_display:'Display formati',c_rubrika:'Sponzorstvo rubrike',c_native:'PR i native',c_newsletter:'Daily newsletter',c_tv:'TV',c_print:'Tisak',
+ s_display:'od 220 € po danu',s_rubrika:'od 3.000 €',s_native:'od 1.000 €',s_newsletter:'od 250 €',s_tv:'od 100 € po spotu',s_print:'od 1.500 €',
+ displayP:'Cijena po danu na portalu. Odaberite format da vidite gdje se prikazuje.',markets:'Broj tržišta',dims:'Dimenzije (px)',rot:'Rotacija',perDay:'Po danu',pos:'Pozicija',rotL:'rotacija',day:'dan',days:'dana',
+ noteMk:'<b>Više tržišta:</b> svaka dodatna država +20% na cijenu za jednu državu.',noteDesk:'* Leaderboard i drugi wallpaper prikazuju se samo na desktopu.',
+ rubP:'Powered by: vaš logotip fiksno stoji u odabranoj rubrici portala tijekom cijelog razdoblja.',oneM:'Cijena za jedno tržište',
+ natP:'Vaša priča u poslovnom kontekstu Bloomberg Adrije, jasno označena kao sponzorirani sadržaj.',
+ nat:[['PR tekst','Vaš tekst objavljen na portalu.'],['Native tekst','Priča koju za vas kreira Bloomberg Adria tim.'],['Native video','Video sadržaj prilagođen vašem brendu.']],
+ c1:'1 država',c5:'5 država',onReq:'na upit',natN1:'<b>Isticanje teksta:</b> 6 sati na naslovnoj poziciji.',natN2:'Posebni produkcijski zahtjevi naplaćuju se dodatno.',
+ nlP:'Jutarnji pregled poslovnih vijesti. Paketi se naplaćuju po slanju.',nl:[['PR paket','PR na portalu, newsletter ekstenzija i header banner.'],['Sponzorstvo','Presented by i poruka sponzora u izdanju.']],
+ nlDisp:'Display u newsletteru',dur:'Trajanje',price:'Cijena',oneMarket:'<b>Cijene vrijede za jedno tržište.</b>',
+ tvP:'Spotovi na Bloomberg Adria TV-u. Paketi snižavaju cijenu po emitiranju.',spotLen:'Trajanje spota',durs:['do 15 s','16–30 s','31–45 s'],single:'Pojedinačno emitiranje',perSpotT:'Cijena po spotu',pkg:n=>`Paket ${n} emitiranja`,perSpot:'po spotu',cheaper:'povoljnije',
+ tvN1:'<b>Prime time +20%:</b> 07:00–10:00 i 18:00–19:30.',tvN2:'Spotovi od 46 sekundi i produkcija video materijala: na upit.',
+ prP:'Bloomberg Businessweek Adria, tromjesečno izdanje. Cijena se odnosi na jedno izdanje.',prt:['1/1 unutarnja stranica','Druga stranica ovitka','Treća stranica ovitka','Četvrta stranica ovitka','Dvostrana stranica'],
+ eds:'Izdanja 2027.',months:'ožujak · lipanj · rujan · prosinac',dimL:'Dimenzije',natPr:'Native u tisku',natPrV:'+20% na osnovnu cijenu',
+ foot:'Sve cijene su u eurima i ne uključuju PDV.'},
+rs:{title:'Cenovnik',lead:'Formati i cene za digital, daily newsletter, TV i print Bloomberg Businessweek Adria. Cene su u evrima, bez PDV-a.',full:'Ceo cenovnik',
+ c_display:'Display formati',c_rubrika:'Sponzorstvo rubrike',c_native:'PR i native',c_newsletter:'Daily newsletter',c_tv:'TV',c_print:'Print',
+ s_display:'od 220 € po danu',s_rubrika:'od 3.000 €',s_native:'od 1.000 €',s_newsletter:'od 250 €',s_tv:'od 100 € po spotu',s_print:'od 1.500 €',
+ displayP:'Cena po danu na portalu. Izaberite format da vidite gde se prikazuje.',markets:'Broj tržišta',dims:'Dimenzije (px)',rot:'Rotacija',perDay:'Po danu',pos:'Pozicija',rotL:'rotacija',day:'dan',days:'dana',
+ noteMk:'<b>Više tržišta:</b> svaka dodatna država +20% na cenu za jednu državu.',noteDesk:'* Leaderboard i drugi wallpaper prikazuju se samo na desktopu.',
+ rubP:'Powered by: vaš logotip fiksno stoji u izabranoj rubrici portala tokom celog perioda.',oneM:'Cena za jedno tržište',
+ natP:'Vaša priča u poslovnom kontekstu Bloomberg Adrije, jasno označena kao sponzorisani sadržaj.',
+ nat:[['PR tekst','Vaš tekst objavljen na portalu.'],['Native tekst','Priča koju za vas kreira Bloomberg Adria tim.'],['Native video','Video sadržaj prilagođen vašem brendu.']],
+ c1:'1 država',c5:'5 država',onReq:'na upit',natN1:'<b>Isticanje teksta:</b> 6 sati na naslovnoj poziciji.',natN2:'Posebni produkcijski zahtevi naplaćuju se dodatno.',
+ nlP:'Jutarnji pregled poslovnih vesti. Paketi se naplaćuju po slanju.',nl:[['PR paket','PR na portalu, newsletter ekstenzija i header baner.'],['Sponzorstvo','Presented by i poruka sponzora u izdanju.']],
+ nlDisp:'Display u newsletteru',dur:'Trajanje',price:'Cena',oneMarket:'<b>Cene važe za jedno tržište.</b>',
+ tvP:'Spotovi na Bloomberg Adria TV. Paketi snižavaju cenu po emitovanju.',spotLen:'Trajanje spota',durs:['do 15 s','16–30 s','31–45 s'],single:'Pojedinačno emitovanje',perSpotT:'Cena po spotu',pkg:n=>`Paket ${n} emitovanja`,perSpot:'po spotu',cheaper:'povoljnije',
+ tvN1:'<b>Prime time +20%:</b> 07:00–10:00 i 18:00–19:30.',tvN2:'Spotovi od 46 sekundi i produkcija video materijala: na upit.',
+ prP:'Bloomberg Businessweek Adria, kvartalno izdanje. Cena se odnosi na jedno izdanje.',prt:['1/1 unutrašnja strana','Druga strana korica','Treća strana korica','Četvrta strana korica','Duplerica'],
+ eds:'Izdanja 2027.',months:'mart · jun · septembar · decembar',dimL:'Dimenzije',natPr:'Native u printu',natPrV:'+20% na osnovnu cenu',
+ foot:'Sve cene su u evrima i ne uključuju PDV.'},
+si:{title:'Cenik',lead:'Formati in cene za digital, dnevni newsletter, TV in tisk Bloomberg Businessweek Adria. Cene so v evrih, brez DDV.',full:'Celoten cenik',
+ c_display:'Display formati',c_rubrika:'Sponzorstvo rubrike',c_native:'PR in native',c_newsletter:'Dnevni newsletter',c_tv:'TV',c_print:'Tisk',
+ s_display:'od 220 € na dan',s_rubrika:'od 3.000 €',s_native:'od 1.000 €',s_newsletter:'od 250 €',s_tv:'od 100 € na oglas',s_print:'od 1.500 €',
+ displayP:'Cena na dan na portalu. Izberite format in poglejte, kje se prikaže.',markets:'Število trgov',dims:'Dimenzije (px)',rot:'Rotacija',perDay:'Na dan',pos:'Pozicija',rotL:'rotacija',day:'dan',days:'dni',
+ noteMk:'<b>Več trgov:</b> vsaka dodatna država +20 % na ceno za eno državo.',noteDesk:'* Leaderboard in drugi wallpaper se prikažeta samo na namizju.',
+ rubP:'Powered by: vaš logotip je ves čas fiksno prikazan v izbrani rubriki portala.',oneM:'Cena za en trg',
+ natP:'Vaša zgodba v poslovnem kontekstu Bloomberg Adrie, jasno označena kot sponzorirana vsebina.',
+ nat:[['PR članek','Vaše besedilo, objavljeno na portalu.'],['Native članek','Zgodba, ki jo za vas pripravi ekipa Bloomberg Adria.'],['Native video','Video vsebina, prilagojena vaši blagovni znamki.']],
+ c1:'1 država',c5:'5 držav',onReq:'na povpraševanje',natN1:'<b>Izpostavitev članka:</b> 6 ur na naslovni poziciji.',natN2:'Posebne produkcijske zahteve zaračunamo dodatno.',
+ nlP:'Jutranji pregled poslovnih novic. Pakete zaračunamo na pošiljanje.',nl:[['PR paket','PR na portalu, razširitev v newsletter in header banner.'],['Sponzorstvo','Presented by in sporočilo sponzorja v izdaji.']],
+ nlDisp:'Display v newsletterju',dur:'Trajanje',price:'Cena',oneMarket:'<b>Cene veljajo za en trg.</b>',
+ tvP:'Oglasi na Bloomberg Adria TV. Paketi znižajo ceno na predvajanje.',spotLen:'Dolžina oglasa',durs:['do 15 s','16–30 s','31–45 s'],single:'Posamezno predvajanje',perSpotT:'Cena na oglas',pkg:n=>`Paket ${n} predvajanj`,perSpot:'na oglas',cheaper:'ugodneje',
+ tvN1:'<b>Prime time +20 %:</b> 07:00–10:00 in 18:00–19:30.',tvN2:'Oglasi od 46 sekund naprej in produkcija video vsebin: na povpraševanje.',
+ prP:'Bloomberg Businessweek Adria, četrtletna izdaja. Cena velja za eno izdajo.',prt:['1/1 notranja stran','Druga stran ovitka','Tretja stran ovitka','Četrta stran ovitka','Dvojna stran'],
+ eds:'Izdaje 2027',months:'marec · junij · september · december',dimL:'Dimenzije',natPr:'Native v tisku',natPrV:'+20 % na osnovno ceno',
+ foot:'Vse cene so v evrih in ne vključujejo DDV.'},
+mk:{title:'Ценовник',lead:'Формати и цени за дигитал, daily newsletter, ТВ и печат Bloomberg Businessweek Adria. Цените се во евра, без ДДВ.',full:'Целосен ценовник',
+ c_display:'Дисплеј формати',c_rubrika:'Спонзорство на рубрика',c_native:'PR и native',c_newsletter:'Daily newsletter',c_tv:'ТВ',c_print:'Печат',
+ s_display:'од 220 € дневно',s_rubrika:'од 3.000 €',s_native:'од 1.000 €',s_newsletter:'од 250 €',s_tv:'од 100 € по спот',s_print:'од 1.500 €',
+ displayP:'Цена по ден на порталот. Изберете формат за да видите каде се прикажува.',markets:'Број пазари',dims:'Димензии (px)',rot:'Ротација',perDay:'Дневно',pos:'Позиција',rotL:'ротација',day:'ден',days:'дена',
+ noteMk:'<b>Повеќе пазари:</b> секоја дополнителна држава +20% на цената за една држава.',noteDesk:'* Leaderboard и вториот wallpaper се прикажуваат само на десктоп.',
+ rubP:'Powered by: вашето лого е фиксно во избраната рубрика на порталот во текот на целиот период.',oneM:'Цена за еден пазар',
+ natP:'Вашата приказна во деловниот контекст на Bloomberg Adria, јасно означена како спонзорирана содржина.',
+ nat:[['PR текст','Вашиот текст објавен на порталот.'],['Native текст','Приказна што за вас ја креира тимот на Bloomberg Adria.'],['Native видео','Видео содржина прилагодена на вашиот бренд.']],
+ c1:'1 држава',c5:'5 држави',onReq:'на барање',natN1:'<b>Истакнување на текстот:</b> 6 часа на насловна позиција.',natN2:'Посебните продукциски барања се наплаќаат дополнително.',
+ nlP:'Утрински преглед на деловни вести. Пакетите се наплаќаат по испраќање.',nl:[['PR пакет','PR на порталот, newsletter екстензија и header банер.'],['Спонзорство','Presented by и порака од спонзорот во изданието.']],
+ nlDisp:'Дисплеј во newsletter',dur:'Времетраење',price:'Цена',oneMarket:'<b>Цените важат за еден пазар.</b>',
+ tvP:'Спотови на Bloomberg Adria TV. Пакетите ја намалуваат цената по емитување.',spotLen:'Траење на спот',durs:['до 15 с','16–30 с','31–45 с'],single:'Поединечно емитување',perSpotT:'Цена по спот',pkg:n=>`Пакет ${n} емитувања`,perSpot:'по спот',cheaper:'поповолно',
+ tvN1:'<b>Prime time +20%:</b> 07:00–10:00 и 18:00–19:30.',tvN2:'Спотови од 46 секунди и продукција на видео материјал: на барање.',
+ prP:'Bloomberg Businessweek Adria, квартално издание. Цената се однесува на едно издание.',prt:['1/1 внатрешна страница','Втора страна од корица','Трета страна од корица','Четврта страна од корица','Двојна страница'],
+ eds:'Изданија 2027',months:'март · јуни · септември · декември',dimL:'Димензии',natPr:'Native во печат',natPrV:'+20% на основната цена',
+ foot:'Сите цени се во евра и не вклучуваат ДДВ.'}};
+let M='ba',T=L.ba;
+
+/* ---------- data from the 2027 price list ---------- */
+const CATS=['display','rubrika','native','newsletter','tv','print'];
+const DISP=[
+ {n:'Premium Billboard',d:'970×250 + 320×100',r:'20%',p:350,z:['bill','m320']},
+ {n:'Billboard + Leaderboard',d:'970×250 + 728×90*',r:'20%',p:250,z:['bill','lead']},
+ {n:'Premium Half Page',d:'300×600 + 300×250',r:'25%',p:300,z:['half','m300']},
+ {n:'Standard Half Page',d:'300×600 + 300×250',r:'25%',p:220,z:['half','m300']},
+ {n:'Wallpaper',d:'360×1080 + 360×1080*',r:'100%',p:400,z:['wall']},
+ {n:'Footer + Sticky',d:'750×200 + 320×100',r:'20%',p:350,z:['foot','sticky']}];
+const NATP=[[1000,3000],[1500,4500],[1050,null]],NL=[[1,250],[5,1000],[10,1800],[15,2500]];
+const TVP=[[60,[4500,7300,9900]],[120,[8900,14700,19200]],[200,[14900,21300,29800]]],SPOT=[100,170,245];
+const PRINT=[[1500,'in'],[2000,'c2'],[1600,'c3'],[3300,'c4'],[2400,'dp']];
+let mk=1,sel=0,dur=0,cur='display';
+const eur=n=>Math.round(n).toLocaleString('de-DE')+' €',f=p=>p*(1+.2*(mk-1));
+
+function render(){
+  root.lang=MK.find(m=>m[0]===M)[2];document.title=`${T.title} 2027 · Bloomberg Adria`;
+  $$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.innerHTML=v});
+  $('#brand').href=MK.find(m=>m[0]===M)[3];
+  $('#cities').innerHTML=MK.map(([id,c])=>`<button class="city" type="button" data-m="${id}" aria-pressed="${id===M}">${c}</button>`).join('');
+  $('#side').innerHTML=CATS.map(id=>`<button class="cat" role="tab" id="c-${id}" data-c="${id}" aria-controls="p-${id}" aria-selected="${id===cur}">${T['c_'+id]}<small>${T['s_'+id]}</small></button>`).join('');
+  $('#mk').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===mk}">${n}</button>`).join('');
+  $('#du').innerHTML=T.durs.map((d,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===dur}">${d}</button>`).join('');
+  $('#rub').innerHTML=[[15,3000],[30,4150]].map(([d,p],i)=>`<div class="tile${i?' hi':''}"><b>${d} ${T.days}</b><p>${T.oneM}</p><span class="num">${eur(p)}</span></div>`).join('');
+  $('#nat').innerHTML=NATP.map(([a,b],i)=>`<div class="tile${i===1?' hi':''}"><b>${T.nat[i][0]}</b><p>${T.nat[i][1]}</p><span class="num">${eur(a)}</span><div class="alt"><span>${T.c5}</span><span class="num">${b==null?T.onReq:eur(b)}</span></div></div>`).join('');
+  $('#nlp').innerHTML=T.nl.map(([t,d])=>`<div class="tile"><b>${t}</b><p>${d}</p><span class="num">${eur(1500)}</span></div>`).join('');
+  $('#tN').innerHTML=NL.map(([d,p])=>`<tr><td class="n">${d} ${d===1?T.day:T.days}</td><td class="r"><span class="num">${eur(p)}</span></td><td class="r s">${eur(p/d)}</td></tr>`).join('');
+  const pg=x=>`<rect class="pg" x="${x}" y="6" width="50" height="72"/>`,ad=x=>`<rect class="ad" x="${x+4}" y="10" width="42" height="64"/>`,tx=x=>`<path d="M${x+8} 22h34M${x+8} 30h34M${x+8} 38h34M${x+8} 46h34M${x+8} 54h26" stroke="var(--line)" stroke-width="2"/>`;
+  const ART={in:pg(35)+ad(35),c2:pg(10)+pg(60)+ad(10)+tx(60),c3:pg(10)+pg(60)+ad(60)+tx(10),c4:`<rect class="ad" x="35" y="6" width="50" height="72"/>`,dp:pg(10)+pg(60)+ad(10)+ad(60)};
+  $('#pr').innerHTML=PRINT.map(([p,k],i)=>`<div class="pi"><svg viewBox="0 0 120 84" aria-hidden="true">${ART[k]}</svg><b>${T.prt[i]}</b><span class="num">${eur(p)}</span></div>`).join('');
+  $('#prf').innerHTML=`<span>${T.eds}: <b>${T.months}</b></span><span>${T.dimL}: <b>1/1 206,375 × 273,05 mm · ${T.prt[4]} 406,04 × 273,05 mm</b></span><span>${T.natPr}: <b>${T.natPrV}</b></span>`;
+  draw();show(cur)}
+function draw(){
+  $('#tD tbody').innerHTML=DISP.map((r,i)=>`<tr data-i="${i}" tabindex="0"${i===sel?' class="on"':''}><td class="n">${r.n}</td><td class="s hide-s">${r.d}</td><td class="s r hide-s">${r.r}</td><td class="r"><span class="num">${eur(f(r.p))}</span></td></tr>`).join('');
+  pick(sel);
+  const sp=SPOT[dur];
+  $('#tv').innerHTML=`<div class="tile"><b>${T.single}</b><p>${T.perSpotT}</p><span class="num">${eur(sp)}</span></div>`+TVP.map(([n,ps],i)=>{const p=ps[dur];return `<div class="tile${i===2?' hi':''}"><b>${T.pkg(n)}</b><p>${eur(p/n)} ${T.perSpot} · −${Math.round((1-p/n/sp)*100)}% ${T.cheaper}</p><span class="num">${eur(p)}</span></div>`}).join('')}
+function pick(i){sel=i;const r=DISP[i];
+  $$('#tD tbody tr').forEach(t=>t.classList.toggle('on',+t.dataset.i===i));
+  $$('.z').forEach(z=>z.classList.toggle('hi',r.z.includes(z.dataset.z)));
+  $('#mN').textContent=r.n;$('#mD').textContent=`${r.d} · ${T.rotL} ${r.r} · ${eur(f(r.p))} / ${T.day}`}
+function show(id,push){if(!CATS.includes(id))id='display';cur=id;
+  $$('.cat').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===id));
+  $$('.pane').forEach(p=>p.hidden=p.id!=='p-'+id);
+  const b=$('#c-'+id),s=$('#side');if(b&&innerWidth<=900)s.scrollTo({left:b.offsetLeft-s.clientWidth/2+b.offsetWidth/2});
+  if(push){try{history.replaceState(null,'','#'+id)}catch(e){}}}
+
+$('#cities').addEventListener('click',e=>{const b=e.target.closest('.city');if(!b)return;M=b.dataset.m;T=L[M];try{localStorage.setItem('bba-ck-lang',M)}catch(err){}render()});
+$('#side').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)show(b.dataset.c,true)});
+$('#side').addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=CATS[(CATS.indexOf(cur)+k+CATS.length)%CATS.length];show(n,true);$('#c-'+n).focus()});
+$('#mk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mk=+b.dataset.n;$$('#mk button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#du').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dur=+b.dataset.v;$$('#du button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#tD').addEventListener('click',e=>{const t=e.target.closest('tbody tr');if(t)pick(+t.dataset.i)});
+$('#tD').addEventListener('keydown',e=>{const t=e.target.closest('tbody tr');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+t.dataset.i)}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+try{const q=new URLSearchParams(location.search).get('m')||localStorage.getItem('bba-ck-lang');if(q&&L[q]){M=q;T=L[q]}}catch(e){}
+cur=CATS.includes(location.hash.slice(1))?location.hash.slice(1):'display';
+render();
+}
+</script>
+</body>
+</html>
